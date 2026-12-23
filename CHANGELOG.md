@@ -1,3 +1,11 @@
+# 0.4.1 (2026-12-23)
+
+- Agents can no longer create a SiteGPT account with no sign-in
+  (`sitegpt onboarding start` answers `AGENT_SIGN_UP_OFF`). Both skills and
+  the README now build in the account of the person the agent works for:
+  sign in with `sitegpt login`, OAuth, an API token, or the agent's own
+  AgentID.
+
 # 0.4.0 (2026-08-20)
 
 - Packaged as a Cursor plugin (`.cursor-plugin/` + `mcp.json`): skills plus

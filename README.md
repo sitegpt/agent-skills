@@ -62,7 +62,7 @@ deliberately does not duplicate a per-command reference.
 This repository is also a Cursor plugin (skills + the remote MCP server).
 In Cursor, run `/add-plugin` and pick **SiteGPT**, or install from the
 marketplace listing. The MCP server connects your SiteGPT account with
-browser OAuth; the skills work with no account via agent-first onboarding.
+browser OAuth; the skills work in the account of the person the agent works for.
 
 ## Installation
 
@@ -110,9 +110,8 @@ npm install -g @sitegpt/cli
 
 Then choose the right flow:
 
-- **No SiteGPT account yet**: do not log in first. Ask the agent to run
-  `sitegpt onboarding start <website-url>`, configure and test the temporary
-  chatbot, then share the onboarding URL for preview and claim.
+- **No SiteGPT account yet**: sign up at https://sitegpt.ai/login first. Agents
+  can no longer create an account with no sign-in.
 - **Existing SiteGPT account**: authenticate, then use normal account commands.
 
 For existing accounts, authenticate with device login:
@@ -132,7 +131,7 @@ sitegpt login --token <sitegpt-api-token>
 Once the skill is installed, ask your agent:
 
 ```text
-Try SiteGPT for https://example.com. Inspect the website, create a temporary chatbot, add knowledge, configure persona and instructions, test it, and give me the onboarding URL so I can preview and claim it.
+Set up SiteGPT for https://example.com in my account. Inspect the website, create a chatbot, add knowledge, configure persona and instructions, test it, and give me the dashboard link.
 ```
 
 ```text
