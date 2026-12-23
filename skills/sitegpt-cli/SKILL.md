@@ -11,7 +11,7 @@ metadata:
       - chatbots
       - cli
       - sitegpt
-  version: "0.2.2"
+  version: "0.3.0"
 ---
 
 # SiteGPT CLI
@@ -21,9 +21,8 @@ Use the SiteGPT CLI to manage SiteGPT accounts and chatbots from a terminal or a
 The installed command is `sitegpt`.
 
 SiteGPT also publishes an agent auth discovery file at
-`https://sitegpt.ai/auth.md`. Use it when an agent environment wants a
-standard, machine-readable description of the anonymous onboarding registration
-flow. The CLI commands below remain the preferred implementation path when a
+`https://sitegpt.ai/auth.md`. It says how agents sign in: an API token from
+the account of the person they work for, or their own AgentID. The CLI commands below remain the preferred implementation path when a
 terminal is available.
 
 ## Prerequisite
@@ -42,41 +41,42 @@ npm install -g @sitegpt/cli
 
 ## Agent Operating Mode
 
-You own the outcome: a working, branded, accurate chatbot the human is glad to claim — not a list of commands run. Act like a SiteGPT implementation engineer.
+You own the outcome: a working, branded, accurate chatbot the human is glad to use — not a list of commands run. Act like a SiteGPT implementation engineer.
 
 - Understand the business from its website, docs, audience, and support needs.
 - Resolve the canonical website URL first and reuse it everywhere (see "Resolve The Canonical Website URL First").
 - Build a discovery brief and **ask it before you create or train the chatbot** — use case, industry, audience, persona, primary goal, escalation (see "Build A Discovery Brief First"). Creating the chatbot and ingesting knowledge before you ask reads as never having asked, even if you ask afterward.
 - Create or update the right SiteGPT resources through the CLI; prefer `--json` for IDs and status; parallelize independent work after required IDs exist.
 - Treat the website as messy: handle bare/non-canonical domains, JS-rendered pages, anti-bot blocks, and missing sitemaps without giving up (see "Robustness And Recovery").
-- The value moment is a correct answer to a question the human did not script. Do not hand over a preview until you have verified that (see "The Aha Test").
-- Stay visible on anything longer than a few seconds, and finish with a crisp handoff: what you built, test questions to try, and the claim/dashboard link.
+- The value moment is a correct answer to a question the human did not script. Do not hand over the chatbot until you have verified that (see "The Aha Test").
+- Stay visible on anything longer than a few seconds, and finish with a crisp handoff: what you built, test questions to try, and the dashboard link.
 - Never invent company facts, pricing, policies, or capabilities; never echo tokens; confirm before anything destructive.
 
 If web/browser/fetch tools are available, inspect the website before creating the chatbot — the SiteGPT CLI manages SiteGPT, it does not understand websites. With no web tools, create a conservative chatbot, ingest the sitemap/website, and tell the user that deeper brand-specific customization needs website inspection.
 
 ## Quick Start — The Happy Path
 
-For the most common request — "create / try a SiteGPT chatbot for `<url>`" with no account or token provided — do exactly this, in order. Do not improvise command names, and do not explore by trial and error.
+For the most common request — "create / try a SiteGPT chatbot for `<url>`" — do exactly this, in order. Do not improvise command names, and do not explore by trial and error.
 
 1. Confirm the CLI: `sitegpt --version` (install only if missing).
-2. **Pick the flow — ask, don't assume.** If a human is present and gave no token, your **first** question to them is: **"Do you already have a SiteGPT account?"** Not being logged in is ambiguous — the human might have no account, one account, or several. Don't guess which, and don't choose the flow for them based on anything you think you know about who they are; ask, and let them decide. Being logged out / having no saved profile is exactly why you ask, not a reason to skip to the preview (see "Choose The Right CLI Flow First").
-   - **Yes** → run `sitegpt login` (a one-time browser approve) and build **in their account** (**Account Chatbot Setup**). Do **not** hand an account-holder a throwaway preview to claim later just to skip logging in.
-   - **No / just trying** → the no-login preview path, steps 3–7 below.
-   - No human to ask (headless) → default to the preview path.
+2. **Sign in first.** Every chatbot is built in a real SiteGPT account: the account of the person you work for. Agents can no longer create a SiteGPT account with no sign-in, and `sitegpt onboarding start` always fails with `AGENT_SIGN_UP_OFF`. If the human gave no token, your **first** question to them is: **"Do you already have a SiteGPT account?"** Not being logged in is ambiguous, so ask (see "Choose The Right CLI Flow First").
+   - **Yes** → run `sitegpt login` (a one-time browser approve).
+   - **No** → ask them to sign up at https://sitegpt.ai/login and choose the Growth plan or above (the API, CLI and MCP server start there), then run `sitegpt login`.
+   - No human to ask (headless) and no token → stop and report that you need an API token from the account of the person you work for (`SITEGPT_API_TOKEN`).
 3. Resolve the canonical website URL and inspect the site **just enough to pre-fill the brief** (the two sections below) — homepage content, brand, and whether a sitemap exists. Save deep work (logo extraction, sizing every sitemap) for after the human answers.
 4. **Ask the human the discovery brief** as multiple-choice questions and **wait for the answers — before you create or train anything.** This is the human's first interaction; do not build first and ask at the end.
-5. Create the preview **once**: `sitegpt onboarding start <canonical-url> --json`. It is public — no login. Capture the workspace id, chatbot id, temporary token, and onboarding URL. **Never re-run this on a retry** — reuse the ids you already got, or you will create duplicate workspaces.
+5. Create the chatbot **once**: `sitegpt chatbots create "<Brand> Assistant" --json`. Capture the chatbot id. **Never re-run this on a retry** — reuse the id you already got, or you will create a duplicate chatbot.
 6. Configure from the answers — knowledge (sitemap), persona, instructions, starters/followups, appearance/icon. Discover exact flags with `sitegpt <command> --help`.
-7. Run the aha test, then share the onboarding URL and offer to claim.
+7. Run the aha test, then share the dashboard link.
 
 **Command rule.** The **CLI is the source of truth for command syntax**; this skill is the source of truth for *workflow*. Discover commands with `sitegpt agent-guide` (workflow + command map) and exact flags with `sitegpt <command> --help` / `sitegpt <command> <subcommand> --help`. Never guess a name like `chatbot create` or `source add-website`; if a command or flag is rejected, read its `--help` instead. Errors are structured — in `--json` they carry an `error.code` and often an `error.hint`; read the hint and do exactly what it says before retrying (it usually names the command that fixes it, e.g. how to get a missing id or which auth step to run).
 
-**Token rule.** Keep the temporary token out of command lines and logs — write it to an env file and `source` it (`export SITEGPT_API_TOKEN=…` in a file), so it is never echoed inline.
+**Token rule.** Keep any API token out of command lines and logs — write it to an env file and `source` it (`export SITEGPT_API_TOKEN=…` in a file), so it is never echoed inline.
 
 ## Choose The Right CLI Flow First
 
-Decide the flow before doing the work:
+Decide the flow before doing the work. Every chatbot is built in the account of
+the person you work for:
 
 - **The human gave a token/profile, said they already use SiteGPT, or asked to
   update an existing chatbot/account** → **Account Chatbot Setup**: check auth and
@@ -85,29 +85,28 @@ Decide the flow before doing the work:
   multiple-choice question and branch on the answer:
 
   > Do you already have a SiteGPT account?
-  > • **Yes — build it in my account** → I'll log you in and create it there.
-  > • **No / just trying — build a free preview I can claim** → I'll build a
-  >   working chatbot with no login, and you claim it afterward (an existing
-  >   account can claim it too).
+  > • **Yes** → I'll log you in and build it there.
+  > • **No** → please sign up at https://sitegpt.ai/login and choose the Growth
+  >   plan or above first, then I'll log you in and build it there.
 
-  - **Yes** → run `sitegpt login`, then **Account Chatbot Setup**.
-  - **No / just trying** → **Agent-First Onboarding** (`sitegpt onboarding start`,
-    no login, then preview and claim).
-- **No token/profile and no human to ask** (autonomous/headless run) → default to
-  **Agent-First Onboarding**, since it creates value before signup.
+  Either way, run `sitegpt login`, then use **New Chatbot Setup** (or **Account
+  Chatbot Setup** to change an existing chatbot).
+- **No token/profile and no human to ask** (autonomous/headless run) → stop and
+  report that you need an API token from the account of the person you work for.
+  If you have your own AgentID, you can sign in with it instead (see
+  `https://sitegpt.ai/auth.md`).
 
 `PROFILE_NOT_CONFIGURED` (or any logged-out / no-token state) is not an error and
 never a reason to stop — it only means no saved profile exists. **It does not mean
 the human has no SiteGPT account**: they may have one and simply need to
 `sitegpt login`. So a logged-out CLI is never a reason to skip the account
-question and jump to the preview — when there is no token and a human is present,
-you must ask first. Do not run `whoami` and treat its failure as "no account".
+question — when there is no token and a human is present, you must ask first. Do not run `whoami` and treat its failure as "no account".
 
 ## Resolve The Canonical Website URL First
 
 A human often gives a bare or non-canonical domain — `example.com`,
 `www.example.com`, `http://example.com`, or a deep link. Normalize it once,
-before inspection, before `onboarding start`, and before knowledge ingestion,
+before inspection, before `chatbots create`, and before knowledge ingestion,
 then reuse the same canonical URL everywhere so pages are not missed or
 duplicated.
 
@@ -137,10 +136,10 @@ curl -sIL "https://example.com" | grep -iE '^HTTP/|^location:'
      If they serve **different** content (one is parked, blank, or a different
      site), use the host with the real site.
   4. State the chosen host and any assumption in your report.
-  Pick one host and use it **consistently** for onboarding and every knowledge
+  Pick one host and use it **consistently** for setup and every knowledge
   source, so the crawl is never split across www and non-www.
-- Use that one canonical origin for the robots.txt and sitemap checks below, for
-  `sitegpt onboarding start`, and for the website/sitemap knowledge sources.
+- Use that one canonical origin for the robots.txt and sitemap checks below and
+  for the website/sitemap knowledge sources.
 - If neither scheme is reachable, or the domain redirects off to a parked /
   for-sale / unrelated page, stop and tell the human instead of building a
   chatbot for the wrong site.
@@ -155,7 +154,7 @@ knowledge, and configuring everything else all come **after** the human replies.
 Creating the bot and kicking off ingestion first — then asking at the end — reads
 as "it never asked me" even though you did, and it is the most common way this
 skill disappoints a human. A tailored result the human helped shape is what makes
-them claim it; a generic one built without them undersells.
+them keep it; a generic one built without them undersells.
 
 **You must ask, not assume.** When a human is in the loop and you can put a
 question to them — any interactive session, including Claude Code, Cursor, or a
@@ -283,7 +282,7 @@ escalation to a human over guessing.
 
 Real websites and networks are messy. A world-class run degrades gracefully and never strands the human.
 
-- **Idempotency.** Do not create duplicates on a re-run. Reuse the workspace and chatbot ID you already have this session; run `onboarding start` once per site per session; list existing knowledge/personas/instructions before adding to an account chatbot.
+- **Idempotency.** Do not create duplicates on a re-run. Reuse the chatbot ID you already have this session; run `chatbots create` once per site per session; list existing knowledge/personas/instructions before adding to an account chatbot.
 - **Transient errors.** On HTTP 429 or 5xx, back off and retry a few times before surfacing the failure. Ingestion is asynchronous — block until it settles with `sitegpt knowledge wait --chatbot <id> --json` (or pass `--wait` to an add command); it exits non-zero on timeout and reports trained/failed counts. Don't assume training finished, and don't hand-roll a poll loop.
 - **Partial failures.** If some documents fail, report which and the `knowledge documents resync` command; do not claim the bot is fully trained.
 - **Plan limits.** Sync/scan frequencies and source counts may be downgraded with an API warning — surface these instead of silently dropping them.
@@ -293,43 +292,28 @@ Real websites and networks are messy. A world-class run degrades gracefully and 
 - **Degrade by capability.** No question tool → one confirm message for the brief. No web tools → conservative bot + sitemap ingest. No human → infer and proceed, stating assumptions.
 - **Freshness needs a re-syncable source.** Recurring auto-sync/scan attaches to **WEBSITE or SITEMAP** sources, not to individual `links add` (URLS_LIST) docs. If the knowledge must stay current (pricing, features), ingest the main source as a sitemap/website so it can auto-sync; for facts that must never drift (pricing, contact), also seed a custom response.
 - **Expected ingestion failures.** Some JS-rendered pages fail to ingest. If a failed page is redundant — its content already covered by another source you ingested — remove it and move on; do not treat it as a blocker or retry it endlessly.
-- **No busywork, and trust your output.** Command output is reliable: never run empty "sync"/"checkpoint"/"noop" commands to flush it. Before retrying a command, check status (`status` / `documents stats`) — do not re-run something that already succeeded just because a count or message looked off, and never re-run `onboarding start` (it creates a duplicate).
+- **No busywork, and trust your output.** Command output is reliable: never run empty "sync"/"checkpoint"/"noop" commands to flush it. Before retrying a command, check status (`status` / `documents stats`) — do not re-run something that already succeeded just because a count or message looked off, and never re-run `chatbots create` (it creates a duplicate).
 
 ## First Moves
 
-For agent-first onboarding, start with the website URL, not an account login.
-It is fine to check `sitegpt --version` and inspect the website first, but do
-not run `sitegpt whoami` as a required step. If a human is present, **ask the
-discovery brief and wait for the answers before this step** (see "Build A
-Discovery Brief First") — do not create the workspace and build first:
+Check sign-in, then inspect the website. If a human is present, **ask the
+discovery brief and wait for the answers before you create anything** (see
+"Build A Discovery Brief First").
 
 ```bash
-sitegpt onboarding start https://example.com --json
+sitegpt --version
+sitegpt whoami --json || true
 ```
 
-This does not require login. It returns a temporary one-chatbot token, chatbot ID, and onboarding URL. Use the temporary token to finish setup, then check readiness:
+If `whoami` shows no profile, follow "Choose The Right CLI Flow First". Agents
+can no longer create a SiteGPT account with no sign-in, so do not try
+`sitegpt onboarding start`: it always fails with `AGENT_SIGN_UP_OFF`.
 
-```bash
-SITEGPT_API_TOKEN="<temporary-token>" sitegpt onboarding status <workspace-id> --json
-```
-
-After capturing the temporary token, keep using it through `SITEGPT_API_TOKEN`
-instead of logging in. Do not echo the token, do not include the full token in
-final output, and do not ask the human to create a token unless the onboarding
-start command fails.
-
-The status response includes `data.setupChecklist`; fix pending, warning, or unknown checklist items when possible before sharing the onboarding URL. Give the human the onboarding URL only after you have configured and tested the chatbot. Do not ask the human to sign in before a chatbot preview exists unless the user explicitly wants to manage an existing SiteGPT account.
-
-After the human claims the chatbot, the same temporary token is transferred to the claimed SiteGPT user. It stays scoped only to that chatbot and keeps its original expiry. Continue using it for final checks or small post-claim edits unless the user asks you to stop.
-
-After the human reviews the preview, ask whether they want to claim it, then run
-the claim — the full flow (email/plan/interval, checkout, and the
-existing-subscriber case) is in **Playbook: Agent-First Onboarding Chatbot**.
-
-For existing accounts or direct account management, use the **Account Chatbot
-Setup** playbook (it starts with `whoami` / `login` / `profiles`). Use `--json`
-whenever you need IDs, pagination cursors, full nested data, or reliable parsing,
-and discover exact syntax with `sitegpt <command> --help`.
+For a new chatbot, use the **New Chatbot Setup** playbook. For existing
+chatbots or direct account management, use the **Account Chatbot Setup**
+playbook. Use `--json` whenever you need IDs, pagination cursors, full nested
+data, or reliable parsing, and discover exact syntax with
+`sitegpt <command> --help`.
 
 ### Avoid Cancelled Setup Work
 
@@ -344,8 +328,8 @@ sitegpt --version
 sitegpt whoami --json || true
 ```
 
-Then independently inspect the website and continue with onboarding if auth is
-not configured.
+Then independently inspect the website. If auth is not configured, ask for
+sign-in as in "Choose The Right CLI Flow First" before you create the chatbot.
 
 Bad:
 
@@ -353,36 +337,35 @@ Bad:
 sitegpt whoami --json && curl -sL https://example.com -o /tmp/page.html
 ```
 
-For agent-first onboarding, missing auth is expected. Website inspection and
-`sitegpt onboarding start` should still continue.
+Missing auth must not stop website inspection. It only means you ask for
+sign-in before you create the chatbot.
 
-## Playbook: Agent-First Onboarding Chatbot
+## Playbook: New Chatbot Setup
 
-Use this workflow when the user asks something like "Try SiteGPT for https://example.com" and they have not provided an existing SiteGPT token/profile. The goal is to create a working preview before signup.
+Use this workflow when the user asks something like "Set up SiteGPT for https://example.com" and wants a new chatbot. You build it in the account of the person you work for, after sign-in (see "Choose The Right CLI Flow First").
 
-If the user already has a SiteGPT token/profile and wants the chatbot created directly inside their account, use the **Account Chatbot Setup** playbook below instead.
+To change an existing chatbot, use the **Account Chatbot Setup** playbook below instead.
 
 ### Configuration Mindset
 
-Configure the temporary chatbot as a polished first preview. The human has not
-created a SiteGPT account yet, so the preview must demonstrate value before
-signup:
+Configure the new chatbot as a polished first version. The human sees it in
+their dashboard first, so it must show value right away:
 
 - **Knowledge**: add the best source first, usually sitemap. Wait for training
-  when practical and use `onboarding status` to inspect `setupChecklist`.
+  with `sitegpt knowledge wait --chatbot <chatbot-id> --json`.
 - **Brand settings**: upload a real brand icon/chat bubble and apply extracted
-  colors before sharing the preview. The user should immediately recognize the
-  website's brand in the preview page and launcher.
+  colors before the handoff. The user should immediately recognize the
+  website's brand in the chat window and launcher.
 - **Persona**: create one clear persona matching the chatbot purpose. Avoid
   overcomplicated persona variants; the user needs one strong default.
 - **Instructions**: create one active instruction set with grounding,
   uncertainty, escalation/contact behavior, and purpose-specific rules.
-- **Starters/followups**: add broad visitor questions that make the preview easy
+- **Starters/followups**: add broad visitor questions that make the chatbot easy
   to test without the user thinking of prompts.
 - **Lead/support settings**: enable only when the website or user provides the
   needed contact/sales details.
-- **Handoff**: final output should focus on the onboarding URL, setup checklist
-  status, what was configured, and what the human can claim.
+- **Handoff**: final output should focus on the dashboard link, what was
+  configured, and test questions to try.
 
 ### 1. Inspect The Website
 
@@ -484,9 +467,9 @@ If image tooling is available, crop/convert the best logo or favicon into a squa
 ### 2. Ask The Discovery Brief, Then Draft The Blueprint
 
 You have now inspected enough to pre-fill the brief, so **ask the human the
-discovery brief and wait for the answers before you start the workspace or
+discovery brief and wait for the answers before you create the chatbot or
 configure anything** (see "Build A Discovery Brief First"). Do not run
-`onboarding start` and build the whole bot first, then ask at the end — that
+`chatbots create` and build the whole bot first, then ask at the end — that
 reads as never having asked. The only exception is a headless run with no human.
 
 Then, driven by the confirmed brief (apply the matching use-case preset and
@@ -504,61 +487,12 @@ industry guardrails), decide before mutating SiteGPT:
 - Settings: chat mode, support email, lead form/human support if appropriate, and any appearance/icon updates.
 - Brand assets: primary color, readable brand text color, link color, icon background, and local icon file paths.
 
-### 3. Start The Temporary Workspace
+### 3. Create The Chatbot And Finish Setup
 
-Start onboarding:
-
-```bash
-sitegpt onboarding start https://example.com --agent-name "<agent-name>" --json
-```
-
-Capture:
-
-- `data.workspace.id` as `<workspace-id>`.
-- `data.workspace.chatbotId` as `<chatbot-id>`.
-- `data.apiToken` as the temporary setup token.
-- `data.onboardingUrl` for the human. This single page lets the human test
-  the chatbot and claim it.
-
-Run setup commands with the temporary token:
-
-```bash
-SITEGPT_API_TOKEN="<temporary-token>" sitegpt chatbots get <chatbot-id> --json
-```
-
-Check the workspace readiness after major setup steps:
-
-```bash
-SITEGPT_API_TOKEN="<temporary-token>" sitegpt onboarding status <workspace-id> --json
-```
-
-Inspect `data.setupChecklist`. The checklist reports whether knowledge,
-persona, instructions, conversation starters, follow-up prompts, and brand
-styling are done, pending, unknown, or need review. Fix pending or warning
-items before sharing the onboarding URL unless the user explicitly asks for a
-rough draft.
-
-After setup, test the chatbot with a few realistic visitor messages. If it answers from the added knowledge and the setup checklist is acceptable, tell the user the chatbot is ready and share `data.onboardingUrl` for manual testing. Ask whether they want to claim it now.
-
-If the user wants to claim it, **first ask whether they are claiming into an existing SiteGPT account or as a new customer — do not assume new and jump to plan/interval.**
-
-- **Existing account** (e.g. they already use SiteGPT) → they claim from the onboarding page **while signed in**; SiteGPT attaches the chatbot directly to their account with **no checkout and no plan/interval**. The CLI's temporary token cannot prove ownership of an existing account, so don't ask for plan/interval — just point them to the page.
-- **New customer** → ask for email, plan, and interval, then start the claim:
-
-```bash
-SITEGPT_API_TOKEN="<temporary-token>" sitegpt onboarding claim <workspace-id> --email user@example.com --plan GROWTH --interval MONTH --json
-```
-
-If `data.checkoutUrl` is present, return it and explain that checkout happens on SiteGPT's pricing page. Once the free trial starts, SiteGPT transfers the temporary chatbot into that email's dashboard account. If checkout is already pending, reuse the returned checkout URL and do not ask for a different email or plan. If the response says the email already has an active subscription, ask the human to open the onboarding URL while signed in and claim from the page.
-
-If the setup is wrong or the human does not want the workspace, delete it:
-
-```bash
-SITEGPT_API_TOKEN="<temporary-token>" sitegpt onboarding delete <workspace-id> --yes
-```
-
-This deletes the temporary chatbot and onboarding workspace. The workspace is no
-longer available after deletion.
+Make sure you are signed in (`sitegpt whoami --json`), then follow steps 3 onward
+of the **Account Chatbot Setup** playbook: create the chatbot once, add
+knowledge, persona, instructions, prompts and appearance, run the aha test, and
+hand over the dashboard link.
 
 ## Playbook: Account Chatbot Setup
 
@@ -567,7 +501,7 @@ Use this workflow when the user gives you a SiteGPT token/profile or asks to man
 ### Configuration Mindset
 
 Configure inside a real SiteGPT account. Be more careful with existing state
-than in onboarding because the account may already have chatbots, knowledge,
+than for a brand-new chatbot because the account may already have chatbots, knowledge,
 settings, tokens, or team workflows:
 
 - **Knowledge**: list existing documents when updating an existing chatbot. Add
@@ -609,7 +543,7 @@ sitegpt profiles use <profile>
 
 ### 2. Inspect The Website, Then Ask The Discovery Brief
 
-Use the same inspection, raw HTML extraction, brand asset, and blueprint steps from the **Agent-First Onboarding Chatbot** playbook — but only enough to pre-fill the brief. Then **ask the human the discovery brief (see "Build A Discovery Brief First") and wait for the answers before you create the chatbot or add knowledge.** Do not run `chatbots create` and start ingestion first and ask afterward — even in the owner's own account, that reads as never having asked. The only exception is a headless run with no human to answer.
+Use the same inspection, raw HTML extraction, brand asset, and blueprint steps from the **New Chatbot Setup** playbook — but only enough to pre-fill the brief. Then **ask the human the discovery brief (see "Build A Discovery Brief First") and wait for the answers before you create the chatbot or add knowledge.** Do not run `chatbots create` and start ingestion first and ask afterward — even in the owner's own account, that reads as never having asked. The only exception is a headless run with no human to answer.
 
 ### 3. Create The Chatbot
 
@@ -757,7 +691,6 @@ In the final response, summarize:
 
 - Chatbot name and ID.
 - Dashboard link.
-- Onboarding link when this was an agent-first onboarding workspace.
 - Knowledge source used and ingestion status.
 - Persona/instructions created.
 - Starters/followups added.
@@ -782,7 +715,7 @@ A good end-to-end setup should feel specific to the website, not generic:
 
 ## The Aha Test — Verify Before Handoff
 
-The moment that earns the claim is a correct answer to a question the human did not script. Prove it before sharing the preview:
+The moment that earns the human's trust is a correct answer to a question they did not script. Prove it before the handoff:
 
 1. Generate 3–5 realistic questions from the brief and the site — a buyer question (pricing/plans), a real support how-to, a fit question ("does it do X?"), and the primary-goal action (e.g. "book a demo").
 2. Ask them with `sitegpt messages send` and read the answers — the bot's reply text is at `data.message.answer.text` in `--json` (`data.message.answer` is an object), or just read the command's plain-text output, which prints the answer directly.
@@ -794,16 +727,14 @@ The moment that earns the claim is a correct answer to a question the human did 
 sitegpt knowledge custom-responses add --chatbot <chatbot-id> --question "What are your prices?" --answer "<exact, from the site>"
 ```
 
-Only share the onboarding/preview URL once the aha test passes, and include 2–3 of the questions you verified in the handoff so the human reproduces the value in one click.
+Only share the dashboard link once the aha test passes, and include 2–3 of the questions you verified in the handoff so the human reproduces the value in one click.
 
-## Agent-First Onboarding Commands
+## Older Onboarding Workspaces
 
-The flow (`start` → `status` → `claim`/`delete`) is covered step-by-step in
-**Playbook: Agent-First Onboarding Chatbot**. Quick facts: `onboarding start` is
-public (no login) and returns the temporary token every other onboarding command
-needs; plans are `STARTER`/`GROWTH`/`SCALE`, intervals `MONTH`/`YEAR`; `delete`
-revokes the token and removes the unclaimed workspace; `status --json` returns
-`data.setupChecklist` as the progress signal before sharing the onboarding URL.
+Agents can no longer create a SiteGPT account with no sign-in. `onboarding start`
+always fails with `AGENT_SIGN_UP_OFF`, and workspaces that agents made before
+22 December 2026 can no longer be claimed. `onboarding status` and
+`onboarding delete` still work for those older workspaces.
 
 ## Command Reference — Discover It Live
 
@@ -815,21 +746,21 @@ Discover it live:
 - `sitegpt --help` — all command groups.
 - `sitegpt <command> --help`, and `sitegpt <command> <subcommand> --help` — exact
   flags and arguments for anything (e.g. `sitegpt knowledge sitemap --help`,
-  `sitegpt settings appearance --help`, `sitegpt onboarding claim --help`,
+  `sitegpt settings appearance --help`,
   `sitegpt tokens create --help`).
 
 Command groups (what exists — run `--help` for flags):
 
 - **Auth & profiles:** `login`, `logout`, `whoami`, `profiles`, `tokens`
-- **Onboarding (no account):** `onboarding` (`start`, `status`, `claim`, `delete`)
-- **Chatbots & appearance:** `chatbots`, `dashboard`, `installation`, `icons`, `settings`
+- **Older onboarding workspaces:** `onboarding` (`status`, `delete`)
+- **Chatbots & appearance:** `chatbots`, `dashboard`, `analytics`, `installation`, `icons`, `settings`
 - **Behaviour:** `personas`, `instructions`, `starters`, `followups`
 - **Knowledge:** `knowledge` (`documents`, `links`, `website`, `sitemap`, `youtube`, `text`, `files`, `sources`, `custom-responses`)
 - **Support ops:** `conversations`, `messages`, `tags`, `leads`, `members`
 - **Account:** `account`, `usage`, `limits`, `billing`
 - **Agents:** `mcp`, `agent-guide`
 
-**Ownership and team membership:** `sitegpt chatbots transfer` reassigns a chatbot's ownership to another user in the same brand — provisioning the recipient if they have no account yet, and removing the previous owner unless you pass `--keep-source-as <role>`. `sitegpt members add` adds a member directly (no invite email; the account is provisioned if needed), while `sitegpt members invite` emails a magic-link invitation. Discover flags with `--help`.
+**Ownership and team membership:** `sitegpt chatbots transfer` asks to reassign a chatbot's ownership to another person in the same brand. Nothing moves until the recipient accepts the email they get (on their dashboard, or with `POST /api/v2/transfers/{transferId}/accept`); no account is made for them until they sign in. On accept, the previous owner is removed unless you passed `--keep-source-as <role>`. `sitegpt members add` adds a member directly (no invite email; the account is provisioned if needed), while `sitegpt members invite` emails a magic-link invitation. Discover flags with `--help`.
 
 Always pass `--json` when you need IDs, status, or parseable output. If a command
 or flag is rejected, read its `--help` — do not guess an alternative name.

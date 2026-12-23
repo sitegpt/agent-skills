@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "SiteGPT plugins for Cursor: AI customer support chatbots built, trained, and managed from the editor.",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "sitegpt",
       "source": ".",
-      "description": "Build and run AI support chatbots from Cursor: skills for the SiteGPT CLI plus the remote MCP server. Create a trained chatbot from any website URL with no account, then manage knowledge, conversations, and leads."
+      "description": "Build and run AI support chatbots from Cursor: skills for the SiteGPT CLI plus the remote MCP server. Create a trained chatbot from any website URL in your SiteGPT account, then manage knowledge, conversations, and leads."
     }
   ]
 }

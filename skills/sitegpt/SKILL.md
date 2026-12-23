@@ -1,6 +1,6 @@
 ---
 name: sitegpt
-description: Use when an agent or user mentions SiteGPT and needs orientation - what SiteGPT is, which surface to use (CLI, MCP connector, REST API, or no-signup onboarding), how to try it without an account, and where the deep workflows live. For detailed CLI command workflows, load the sitegpt-cli skill.
+description: Use when an agent or user mentions SiteGPT and needs orientation - what SiteGPT is, which surface to use (CLI, MCP connector, or REST API), how a person signs up and signs in, and where the deep workflows live. For detailed CLI command workflows, load the sitegpt-cli skill.
 license: MIT
 metadata:
   author: sitegpt
@@ -11,7 +11,7 @@ metadata:
       - chatbots
       - onboarding
       - sitegpt
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # SiteGPT
@@ -46,18 +46,19 @@ Match the surface to where you are running.
 All three reach the same account with the same permission model; mixing
 them is normal.
 
-## Trying SiteGPT with no account
+## No SiteGPT account yet
 
-SiteGPT supports agent-first onboarding: build a real, trained chatbot from
-a website URL with no signup, then hand the human a preview-and-claim link.
+Agents can no longer create a SiteGPT account with no sign-in. An agent works
+in the account of the person it works for:
 
-- CLI: `sitegpt onboarding start <canonical-url> --json` (run it ONCE per
-  site; reuse the returned ids on retries).
-- Discovery file for agent environments: `https://sitegpt.ai/auth.md`
-  describes the anonymous onboarding flow in a machine-readable way.
+- Ask the person to sign up at https://sitegpt.ai/login and choose the Growth
+  plan or above (the API, CLI and MCP server start there), then sign in once
+  (OAuth for MCP, `sitegpt login` for the CLI, or an API token they create).
+- An agent with its own AgentID can sign in with it instead.
+- `https://sitegpt.ai/auth.md` describes how agents sign in, in a
+  machine-readable way.
 
-The human only signs up to keep the chatbot. This is the default path when
-a user asks "try SiteGPT for my site" and has no account.
+`sitegpt onboarding start` always fails with `AGENT_SIGN_UP_OFF`.
 
 ## What you can do once connected
 

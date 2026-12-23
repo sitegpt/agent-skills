@@ -1,8 +1,8 @@
 {
   "name": "sitegpt",
   "displayName": "SiteGPT",
-  "version": "0.4.0",
-  "description": "AI customer support chatbots, built and managed from Cursor. Ask for a support chatbot for any website URL and the sitegpt skills build and train one with no account needed, then hand back a preview link to claim. The bundled remote MCP server connects your SiteGPT account over browser OAuth for knowledge, conversations, leads, and settings.",
+  "version": "0.4.1",
+  "description": "AI customer support chatbots, built and managed from Cursor. Ask for a support chatbot for any website URL and the sitegpt skills build and train one in your SiteGPT account, then hand back the link to try it. The bundled remote MCP server connects your SiteGPT account over browser OAuth for knowledge, conversations, leads, and settings.",
   "author": {
     "name": "SiteGPT",
     "email": "bhanu@sitegpt.ai"

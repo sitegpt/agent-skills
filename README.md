@@ -5,8 +5,7 @@ Official SiteGPT skills for AI agents.
 These skills teach agents how to use SiteGPT through the SiteGPT CLI so they can manage chatbots, knowledge, conversations, settings, team access, and account resources from an agent environment.
 
 SiteGPT also publishes `https://sitegpt.ai/auth.md` for agent environments that
-support Auth.md-style discovery of the anonymous try-before-signup onboarding
-flow.
+support Auth.md-style discovery of how agents sign in.
 
 [![skills.sh](https://skills.sh/b/sitegpt/agent-skills)](https://www.skills.sh/sitegpt/agent-skills)
 
@@ -34,7 +33,7 @@ Skills repo (skills.sh) and a Claude Code plugin marketplace
 ### sitegpt
 
 Orientation skill: what SiteGPT is, which surface to use (CLI, MCP
-connector, REST API, or no-signup onboarding), and where the deep
+connector, or REST API), how to sign in, and where the deep
 workflows live. Routes terminal work to `sitegpt-cli`.
 
 ### sitegpt-cli
@@ -44,8 +43,6 @@ Use the SiteGPT CLI to manage SiteGPT accounts and chatbots from AI agents such 
 Use when:
 
 - Creating a SiteGPT chatbot from a website.
-- Creating a try-before-signup chatbot through agent-first onboarding when the
-  user does not have a SiteGPT account yet.
 - Adding knowledge from links, websites, sitemaps, files, YouTube videos, text, and connected data sources.
 - Managing personas, instructions, settings, conversation starters, followups, and custom responses.
 - Reading and managing conversations, messages, leads, tags, members, invites, usage, billing, and API tokens.
@@ -62,7 +59,7 @@ deliberately does not duplicate a per-command reference.
 This repository is also a Cursor plugin (skills + the remote MCP server).
 In Cursor, run `/add-plugin` and pick **SiteGPT**, or install from the
 marketplace listing. The MCP server connects your SiteGPT account with
-browser OAuth; the skills work with no account via agent-first onboarding.
+browser OAuth; the skills work in the account of the person the agent works for.
 
 ## Installation
 
@@ -110,9 +107,9 @@ npm install -g @sitegpt/cli
 
 Then choose the right flow:
 
-- **No SiteGPT account yet**: do not log in first. Ask the agent to run
-  `sitegpt onboarding start <website-url>`, configure and test the temporary
-  chatbot, then share the onboarding URL for preview and claim.
+- **No SiteGPT account yet**: sign up at https://sitegpt.ai/login and choose the
+  Growth plan or above first (the API, CLI and MCP server start there). Agents
+  can no longer create an account with no sign-in.
 - **Existing SiteGPT account**: authenticate, then use normal account commands.
 
 For existing accounts, authenticate with device login:
@@ -132,7 +129,7 @@ sitegpt login --token <sitegpt-api-token>
 Once the skill is installed, ask your agent:
 
 ```text
-Try SiteGPT for https://example.com. Inspect the website, create a temporary chatbot, add knowledge, configure persona and instructions, test it, and give me the onboarding URL so I can preview and claim it.
+Set up SiteGPT for https://example.com in my account. Inspect the website, create a chatbot, add knowledge, configure persona and instructions, test it, and give me the dashboard link.
 ```
 
 ```text
