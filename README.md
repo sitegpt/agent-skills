@@ -5,8 +5,7 @@ Official SiteGPT skills for AI agents.
 These skills teach agents how to use SiteGPT through the SiteGPT CLI so they can manage chatbots, knowledge, conversations, settings, team access, and account resources from an agent environment.
 
 SiteGPT also publishes `https://sitegpt.ai/auth.md` for agent environments that
-support Auth.md-style discovery of the anonymous try-before-signup onboarding
-flow.
+support Auth.md-style discovery of how agents sign in.
 
 [![skills.sh](https://skills.sh/b/sitegpt/agent-skills)](https://www.skills.sh/sitegpt/agent-skills)
 
@@ -34,7 +33,7 @@ Skills repo (skills.sh) and a Claude Code plugin marketplace
 ### sitegpt
 
 Orientation skill: what SiteGPT is, which surface to use (CLI, MCP
-connector, REST API, or no-signup onboarding), and where the deep
+connector, or REST API), how to sign in, and where the deep
 workflows live. Routes terminal work to `sitegpt-cli`.
 
 ### sitegpt-cli

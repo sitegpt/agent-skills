@@ -4,4 +4,4 @@
   prints the full command map with JSON output modes.
 - Remote MCP server: https://sitegpt.ai/mcp
 - Skills: skills/ (SKILL.md format); plugin manifest: plugin.json.
-- Anonymous agent onboarding: https://sitegpt.ai/auth.md
+- How agents sign in: https://sitegpt.ai/auth.md

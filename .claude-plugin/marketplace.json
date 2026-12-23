@@ -8,7 +8,7 @@
     {
       "name": "sitegpt",
       "source": "./",
-      "description": "AI customer support chatbots, built and managed from Claude Code. Create a trained chatbot from any website URL with no signup, keep its knowledge synced, and manage conversations, leads, and settings through the SiteGPT CLI."
+      "description": "AI customer support chatbots, built and managed from Claude Code. Create a trained chatbot from any website URL in your SiteGPT account, keep its knowledge synced, and manage conversations, leads, and settings through the SiteGPT CLI."
     }
   ],
   "description": "Official SiteGPT plugins for Claude Code and Cowork."

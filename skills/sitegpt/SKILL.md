@@ -1,6 +1,6 @@
 ---
 name: sitegpt
-description: Use when an agent or user mentions SiteGPT and needs orientation - what SiteGPT is, which surface to use (CLI, MCP connector, REST API, or no-signup onboarding), how to try it without an account, and where the deep workflows live. For detailed CLI command workflows, load the sitegpt-cli skill.
+description: Use when an agent or user mentions SiteGPT and needs orientation - what SiteGPT is, which surface to use (CLI, MCP connector, or REST API), how a person signs up and signs in, and where the deep workflows live. For detailed CLI command workflows, load the sitegpt-cli skill.
 license: MIT
 metadata:
   author: sitegpt
