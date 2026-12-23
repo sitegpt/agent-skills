@@ -110,7 +110,8 @@ npm install -g @sitegpt/cli
 
 Then choose the right flow:
 
-- **No SiteGPT account yet**: sign up at https://sitegpt.ai/login first. Agents
+- **No SiteGPT account yet**: sign up at https://sitegpt.ai/login and choose the
+  Growth plan or above first (the API, CLI and MCP server start there). Agents
   can no longer create an account with no sign-in.
 - **Existing SiteGPT account**: authenticate, then use normal account commands.
 

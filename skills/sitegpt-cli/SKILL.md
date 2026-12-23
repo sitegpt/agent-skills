@@ -61,7 +61,7 @@ For the most common request — "create / try a SiteGPT chatbot for `<url>`" —
 1. Confirm the CLI: `sitegpt --version` (install only if missing).
 2. **Sign in first.** Every chatbot is built in a real SiteGPT account: the account of the person you work for. Agents can no longer create a SiteGPT account with no sign-in, and `sitegpt onboarding start` always fails with `AGENT_SIGN_UP_OFF`. If the human gave no token, your **first** question to them is: **"Do you already have a SiteGPT account?"** Not being logged in is ambiguous, so ask (see "Choose The Right CLI Flow First").
    - **Yes** → run `sitegpt login` (a one-time browser approve).
-   - **No** → ask them to sign up at https://sitegpt.ai/login, then run `sitegpt login`.
+   - **No** → ask them to sign up at https://sitegpt.ai/login and choose the Growth plan or above (the API, CLI and MCP server start there), then run `sitegpt login`.
    - No human to ask (headless) and no token → stop and report that you need an API token from the account of the person you work for (`SITEGPT_API_TOKEN`).
 3. Resolve the canonical website URL and inspect the site **just enough to pre-fill the brief** (the two sections below) — homepage content, brand, and whether a sitemap exists. Save deep work (logo extraction, sizing every sitemap) for after the human answers.
 4. **Ask the human the discovery brief** as multiple-choice questions and **wait for the answers — before you create or train anything.** This is the human's first interaction; do not build first and ask at the end.
@@ -86,8 +86,8 @@ the person you work for:
 
   > Do you already have a SiteGPT account?
   > • **Yes** → I'll log you in and build it there.
-  > • **No** → please sign up at https://sitegpt.ai/login first, then I'll log
-  >   you in and build it there.
+  > • **No** → please sign up at https://sitegpt.ai/login and choose the Growth
+  >   plan or above first, then I'll log you in and build it there.
 
   Either way, run `sitegpt login`, then use **New Chatbot Setup** (or **Account
   Chatbot Setup** to change an existing chatbot).

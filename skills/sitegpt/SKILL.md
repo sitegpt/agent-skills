@@ -51,7 +51,8 @@ them is normal.
 Agents can no longer create a SiteGPT account with no sign-in. An agent works
 in the account of the person it works for:
 
-- Ask the person to sign up at https://sitegpt.ai/login, then sign in once
+- Ask the person to sign up at https://sitegpt.ai/login and choose the Growth
+  plan or above (the API, CLI and MCP server start there), then sign in once
   (OAuth for MCP, `sitegpt login` for the CLI, or an API token they create).
 - An agent with its own AgentID can sign in with it instead.
 - `https://sitegpt.ai/auth.md` describes how agents sign in, in a
