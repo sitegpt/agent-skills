@@ -5,6 +5,8 @@
   the README now build in the account of the person the agent works for:
   sign in with `sitegpt login`, OAuth, an API token, or the agent's own
   AgentID.
+- The Cursor rules (`.cursorrules`, `.cursor/rules/sitegpt.mdc`) and the README no
+  longer offer onboarding without an account.
 
 # 0.4.0 (2026-08-20)
 

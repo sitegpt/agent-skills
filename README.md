@@ -43,8 +43,6 @@ Use the SiteGPT CLI to manage SiteGPT accounts and chatbots from AI agents such 
 Use when:
 
 - Creating a SiteGPT chatbot from a website.
-- Creating a try-before-signup chatbot through agent-first onboarding when the
-  user does not have a SiteGPT account yet.
 - Adding knowledge from links, websites, sitemaps, files, YouTube videos, text, and connected data sources.
 - Managing personas, instructions, settings, conversation starters, followups, and custom responses.
 - Reading and managing conversations, messages, leads, tags, members, invites, usage, billing, and API tokens.
