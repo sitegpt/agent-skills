@@ -1,3 +1,9 @@
+# 0.4.2 (2026-12-30)
+
+- Sign in with AgentID is gone from SiteGPT (29 December 2026). Both skills
+  no longer offer it: an agent signs in with `sitegpt login`, OAuth or an API
+  token from the account of the person it works for.
+
 # 0.4.1 (2026-12-23)
 
 - Agents can no longer create a SiteGPT account with no sign-in

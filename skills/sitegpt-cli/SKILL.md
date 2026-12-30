@@ -11,7 +11,7 @@ metadata:
       - chatbots
       - cli
       - sitegpt
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # SiteGPT CLI
@@ -22,7 +22,7 @@ The installed command is `sitegpt`.
 
 SiteGPT also publishes an agent auth discovery file at
 `https://sitegpt.ai/auth.md`. It says how agents sign in: an API token from
-the account of the person they work for, or their own AgentID. The CLI commands below remain the preferred implementation path when a
+the account of the person they work for. The CLI commands below remain the preferred implementation path when a
 terminal is available.
 
 ## Prerequisite
@@ -92,9 +92,8 @@ the person you work for:
   Either way, run `sitegpt login`, then use **New Chatbot Setup** (or **Account
   Chatbot Setup** to change an existing chatbot).
 - **No token/profile and no human to ask** (autonomous/headless run) → stop and
-  report that you need an API token from the account of the person you work for.
-  If you have your own AgentID, you can sign in with it instead (see
-  `https://sitegpt.ai/auth.md`).
+  report that you need an API token from the account of the person you work for
+  (see `https://sitegpt.ai/auth.md`).
 
 `PROFILE_NOT_CONFIGURED` (or any logged-out / no-token state) is not an error and
 never a reason to stop — it only means no saved profile exists. **It does not mean
